@@ -3,6 +3,8 @@ extends Node2D
 var workspace := Workspace.new()
 
 func _ready() -> void:
+	print("boots: ", SaveData.get_value("boots", 0))
+	SaveData.set_value("boots", SaveData.get_value("boots", 0) + 1)
 	add_child(workspace)
 	var groups := [SymmetricGroup.new(3), DihedralGroup.new(3)]
 	for i in groups.size():
