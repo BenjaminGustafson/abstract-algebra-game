@@ -20,3 +20,8 @@ func set_value(key: String, value) -> void:
 func _save() -> void:
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	f.store_string(JSON.stringify(data))  # file closes when f goes out of scope
+
+# Debug: wipes all saved state
+func reset() -> void:
+	data = {}
+	_save()

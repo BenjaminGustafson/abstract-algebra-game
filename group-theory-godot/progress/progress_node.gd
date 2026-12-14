@@ -23,8 +23,10 @@ const BORDER := {Kind.VIDEO: Color.RED, Kind.TASK: Color.BLUE}
 		_refresh()
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():  # SaveData doesn't exist in the editor
+		state = int(SaveData.get_value("progress", {}).get(name, state))  # JSON gives floats
 	_refresh()  # the setter never runs for the default value
-
+	
 func _refresh() -> void:
 	text = PREFIX[kind] + label
 	disabled = state == State.LOCKED  # locked nodes get the greyed-out button style
@@ -37,3 +39,22 @@ func _refresh() -> void:
 			add_theme_stylebox_override(s, box)
 		else:
 			remove_theme_stylebox_override(s)  # locked and complete use the plain style
+
+# Pressing a video starts it. Pressing a task is a temporary stand-in for solving it
+func _pressed() -> void:
+	complete()
+
+# Marks this node done and unlocks the locked nodes it points to
+func complete() -> void:
+	state = State.COMPLETE
+	_save()
+	for m in next:
+		if m != null and m.state == State.LOCKED:
+			m.state = State.UNLOCKED
+			m._save()
+
+# Writes this node's state into the shared progress dictionary
+func _save() -> void:
+	var all: Dictionary = SaveData.get_value("progress", {})
+	all[String(name)] = state
+	SaveData.set_value("progress", all)
