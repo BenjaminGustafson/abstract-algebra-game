@@ -47,12 +47,10 @@ func _input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	var t := content.transform  # grid points go through this; shapes stay unscaled
-	var r := 1.5 * t.get_scale().x  # dot radius grows with zoom
+	var r := 1.5 * t.get_scale().x  # dot half-width grows with zoom
 	for x in range(cells.x + 1):
 		for y in range(cells.y + 1):
-			draw_circle(t * (Vector2(x, y) * CELL), r, Color.WHITE, true, -1.0, true)
-	#draw_rect(Rect2(t.origin, Vector2(cells * CELL) * t.get_scale().x), Color.WHITE, false)
-
+			draw_rect(Rect2(t * (Vector2(x, y) * CELL) - Vector2(r, r), Vector2(r, r) * 2), Color.WHITE)  # rects batch
 
 func _zoom(factor: float) -> void:
 	var before := content.get_local_mouse_position()  # grid point under the cursor

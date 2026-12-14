@@ -11,6 +11,12 @@ func _ready() -> void:
 		workspace.add_group(groups[i], Vector2(200 + 400 * i, 200))  # S3 left, D3 right
 	workspace.group_opened.connect(_open)
 	
+	# Log performance once a second
+	var t := Timer.new()
+	t.timeout.connect(func(): print("fps ", Engine.get_frames_per_second(), " draws ", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	add_child(t)
+	t.start()
+	
 # Swaps the inter-group workspace for the group's interior
 func _open(g: Group) -> void:
 	var pos := g.position  # restored on return; the interior repositions the group
