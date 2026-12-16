@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://wvdaqteyu3w1" path="res://progress/progress_node.gd" id="1_813y2"]
 [ext_resource type="Script" uid="uid://dqdfoai7qcjx4" path="res://progress/progress_tree.gd" id="1_ktl2y"]
+[ext_resource type="PackedScene" uid="uid://cqpqttvm2bjj5" path="res://tasks/s3_elements_task.tscn" id="3_e2rn5"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktl2y"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2rn5"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -20,7 +21,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2rn5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15ld2"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -37,7 +38,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15ld2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6h0"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -54,7 +55,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6h0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfwdq"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -82,27 +83,28 @@ offset_bottom = 40.0
 
 [node name="elemtask" type="Button" parent="Permutations2" unique_id=493926584 node_paths=PackedStringArray("next")]
 layout_mode = 0
-offset_left = 266.0
-offset_top = 264.0
-offset_right = 569.0
-offset_bottom = 300.0
+offset_left = 238.0
+offset_top = 214.0
+offset_right = 541.0
+offset_bottom = 250.0
 disabled = true
 text = "Task: Find all permutations of 3 things"
 script = ExtResource("1_813y2")
+scene = ExtResource("3_e2rn5")
 label = "Find all permutations of 3 things"
 next = [NodePath("../ordervid")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="ordertask" type="Button" parent="Permutations2" unique_id=712038989]
 layout_mode = 0
-offset_left = 815.0
-offset_top = 266.0
-offset_right = 1148.0
-offset_bottom = 302.0
+offset_left = 729.0
+offset_top = 206.0
+offset_right = 1114.0
+offset_bottom = 242.0
 disabled = true
-text = "Task: Find the orders of permutations of 3"
+text = "Task: Find the orders of permutations of 3 things"
 script = ExtResource("1_813y2")
-label = "Find the orders of permutations of 3"
+label = "Find the orders of permutations of 3 things"
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="workspacevid" type="Button" parent="Permutations2" unique_id=1980296203]
@@ -120,13 +122,14 @@ metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="ordervid" type="Button" parent="Permutations2" unique_id=1289230756 node_paths=PackedStringArray("next")]
 layout_mode = 0
-offset_left = 611.0
-offset_top = 261.0
-offset_right = 779.0
-offset_bottom = 292.0
+offset_left = 559.0
+offset_top = 323.0
+offset_right = 727.0
+offset_bottom = 354.0
 disabled = true
 text = "Video: Orders"
 script = ExtResource("1_813y2")
+link = "ZIjs4mzALR8"
 kind = 0
 label = "Orders"
 next = [NodePath("../ordertask")]
@@ -138,12 +141,13 @@ offset_left = 36.0
 offset_top = 342.0
 offset_right = 202.0
 offset_bottom = 373.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_ktl2y")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_e2rn5")
-theme_override_styles/hover = SubResource("StyleBoxFlat_15ld2")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_mn6h0")
+theme_override_styles/normal = SubResource("StyleBoxFlat_e2rn5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_15ld2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mn6h0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mfwdq")
 text = "Video: Permutations"
 script = ExtResource("1_813y2")
+link = "AXuU7FUZhYc"
 kind = 0
 label = "Permutations"
 next = [NodePath("../elemtask"), NodePath("../workspacevid")]

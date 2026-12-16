@@ -10,7 +10,15 @@
   </style>
 </head>
 <body>
-  <iframe id="video" src="https://www.youtube.com/embed/AXuU7FUZhYc" allowfullscreen></iframe>
+  <iframe id="video" allow="autoplay" src="https://www.youtube.com/embed/AXuU7FUZhYc" allowfullscreen></iframe>
   <iframe id="workspace" src="web/index.html" style="flex: 1; border: 0;"></iframe>
+  <script>
+  // Godot posts {video: id}; load that video with autoplay
+  window.addEventListener("message", e => {
+    if (e.source !== document.getElementById("workspace").contentWindow) return;  // ignore other frames
+    if (e.data && e.data.video)
+      document.getElementById("video").src = "https://www.youtube.com/embed/" + encodeURIComponent(e.data.video) + "?autoplay=1";
+  });
+  </script>
 </body>
 </html>

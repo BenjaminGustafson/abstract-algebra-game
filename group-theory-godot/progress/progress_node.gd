@@ -8,6 +8,12 @@ enum State { LOCKED, UNLOCKED, COMPLETE }
 const PREFIX := {Kind.VIDEO: "Video: ", Kind.TASK: "Task: "}
 const BORDER := {Kind.VIDEO: Color.RED, Kind.TASK: Color.BLUE}
 
+signal video_requested(link: String)
+@export var link := ""  # YouTube video id, e.g. "dQw4w9WgXcQ"; videos only
+
+signal task_requested(node: ProgressNode)
+@export var scene: PackedScene  # bespoke workspace for this task; tasks only
+
 @export var kind := Kind.TASK:
 	set(k):
 		kind = k
@@ -21,6 +27,8 @@ const BORDER := {Kind.VIDEO: Color.RED, Kind.TASK: Color.BLUE}
 	set(s):
 		state = s
 		_refresh()
+
+var just_unlocked := false  # set while the tree is off screen; consumed when it returns
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():  # SaveData doesn't exist in the editor
@@ -40,9 +48,15 @@ func _refresh() -> void:
 		else:
 			remove_theme_stylebox_override(s)  # locked and complete use the plain style
 
-# Pressing a video starts it. Pressing a task is a temporary stand-in for solving it
 func _pressed() -> void:
-	complete()
+	if kind == Kind.VIDEO:
+		video_requested.emit(link)
+		complete()
+	elif scene:
+		task_requested.emit(self)  # the task's scene will call complete() when solved
+	else:
+		complete()  # placeholder for tasks that have no scene yet
+
 
 # Marks this node done and unlocks the locked nodes it points to
 func complete() -> void:
@@ -52,9 +66,22 @@ func complete() -> void:
 		if m != null and m.state == State.LOCKED:
 			m.state = State.UNLOCKED
 			m._save()
+			if m.is_inside_tree():
+				m.pulse()  # tree is on screen, so pulse now
+			else:
+				m.just_unlocked = true  # pulse when the tree comes back
+
+
 
 # Writes this node's state into the shared progress dictionary
 func _save() -> void:
 	var all: Dictionary = SaveData.get_value("progress", {})
 	all[String(name)] = state
 	SaveData.set_value("progress", all)
+
+# Brief grow-and-shrink to draw the eye
+func pulse() -> void:
+	pivot_offset = size / 2  # scale around the center
+	var t := create_tween()
+	t.tween_property(self, "scale", Vector2.ONE * 1.3, 0.2)
+	t.tween_property(self, "scale", Vector2.ONE, 0.2)

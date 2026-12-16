@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bxbvqlea0b2qo"]
+
+[ext_resource type="Script" uid="uid://cnf0cubhhocyi" path="res://test_scenes/test_task_workspace.gd" id="1_ji4w7"]
+
+[node name="TestTaskWorkspace" type="Node2D" unique_id=450707598]
+script = ExtResource("1_ji4w7")
