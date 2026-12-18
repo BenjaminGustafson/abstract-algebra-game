@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b1kmnnexhdjau"]
+
+[ext_resource type="Script" uid="uid://coqrysd5lo8s5" path="res://tasks/dihedral1/d_3_elements_task.gd" id="1_bkvau"]
+
+[node name="D3ElementsTask" type="Node2D" unique_id=63172120]
+script = ExtResource("1_bkvau")

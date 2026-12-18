@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bjiv3xed4fhfo"]
+
+[ext_resource type="Script" uid="uid://bdb7grdylr6w8" path="res://tasks/symmetric1/s_3_multiplication_task.gd" id="1_te7uc"]
+
+[node name="S3MultiplicationTask" type="Node2D" unique_id=41984072]
+script = ExtResource("1_te7uc")

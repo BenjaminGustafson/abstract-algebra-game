@@ -34,7 +34,9 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():  # SaveData doesn't exist in the editor
 		state = int(SaveData.get_value("progress", {}).get(name, state))  # JSON gives floats
 	_refresh()  # the setter never runs for the default value
-	
+	autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # wrap long labels to the button's width
+
+
 func _refresh() -> void:
 	text = PREFIX[kind] + label
 	disabled = state == State.LOCKED  # locked nodes get the greyed-out button style

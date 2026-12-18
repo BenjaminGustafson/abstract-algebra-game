@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://wvdaqteyu3w1" path="res://progress/progress_node.gd" id="1_813y2"]
 [ext_resource type="Script" uid="uid://dqdfoai7qcjx4" path="res://progress/progress_tree.gd" id="1_ktl2y"]
-[ext_resource type="PackedScene" uid="uid://cqpqttvm2bjj5" path="res://tasks/s3_elements_task.tscn" id="3_e2rn5"]
+[ext_resource type="PackedScene" uid="uid://cqpqttvm2bjj5" path="res://tasks/symmetric1/s_3_elements_task.tscn" id="3_e2rn5"]
+[ext_resource type="PackedScene" uid="uid://b1kmnnexhdjau" path="res://tasks/dihedral1/d_3_elements_task.tscn" id="3_mn6h0"]
+[ext_resource type="PackedScene" uid="uid://b718ih5mhl5a8" path="res://tasks/symmetric1/s_4_elements_task.tscn" id="4_15ld2"]
+[ext_resource type="PackedScene" uid="uid://bjiv3xed4fhfo" path="res://tasks/symmetric1/s_3_multiplication_task.tscn" id="5_mfwdq"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2rn5"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1a4rp"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -21,7 +24,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15ld2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_706k5"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -38,7 +41,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn6h0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i33na"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -55,7 +58,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfwdq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mokyx"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -75,81 +78,238 @@ corner_detail = 5
 [node name="ProgressTree" type="Node2D" unique_id=375021417]
 script = ExtResource("1_ktl2y")
 
-[node name="Permutations2" type="Control" parent="." unique_id=1573634156]
+[node name="Dihedral1" type="Control" parent="." unique_id=1909459556]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="elemtask" type="Button" parent="Permutations2" unique_id=493926584 node_paths=PackedStringArray("next")]
+[node name="symmetryvid" type="Button" parent="Dihedral1" unique_id=805123328 node_paths=PackedStringArray("next")]
 layout_mode = 0
-offset_left = 238.0
-offset_top = 214.0
-offset_right = 541.0
-offset_bottom = 250.0
+offset_left = 24.0
+offset_top = 312.0
+offset_right = 190.0
+offset_bottom = 343.0
 disabled = true
-text = "Task: Find all permutations of 3 things"
+text = "Video: Symmetry"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+link = "AXuU7FUZhYc"
+kind = 0
+label = "Symmetry"
+next = [NodePath("../elemtask")]
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="elemtask" type="Button" parent="Dihedral1" unique_id=913248293 node_paths=PackedStringArray("next")]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 292.0
+offset_right = 464.0
+offset_bottom = 369.0
+disabled = true
+text = "Task: Find the symmetries of a triangle"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("3_mn6h0")
+label = "Find the symmetries of a triangle"
+next = [NodePath("../multvid"), NodePath("../elemd4")]
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="elemd4" type="Button" parent="Dihedral1" unique_id=324683888]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 236.0
+offset_right = 742.0
+offset_bottom = 313.0
+disabled = true
+text = "Task: Find the symmetries of a square"
+autowrap_mode = 3
 script = ExtResource("1_813y2")
 scene = ExtResource("3_e2rn5")
-label = "Find all permutations of 3 things"
-next = [NodePath("../ordervid")]
+label = "Find the symmetries of a square"
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
-[node name="ordertask" type="Button" parent="Permutations2" unique_id=712038989]
+[node name="multvid" type="Button" parent="Dihedral1" unique_id=1943103076]
 layout_mode = 0
-offset_left = 729.0
-offset_top = 206.0
-offset_right = 1114.0
-offset_bottom = 242.0
+offset_left = 533.0
+offset_top = 344.0
+offset_right = 684.0
+offset_bottom = 421.0
 disabled = true
-text = "Task: Find the orders of permutations of 3 things"
-script = ExtResource("1_813y2")
-label = "Find the orders of permutations of 3 things"
-metadata/_custom_type_script = "uid://wvdaqteyu3w1"
-
-[node name="workspacevid" type="Button" parent="Permutations2" unique_id=1980296203]
-layout_mode = 0
-offset_left = 263.0
-offset_top = 428.0
-offset_right = 441.0
-offset_bottom = 459.0
-disabled = true
-text = "Video: The Workspace"
+text = "Video: Multiplying symmetries"
+autowrap_mode = 3
 script = ExtResource("1_813y2")
 kind = 0
-label = "The Workspace"
+label = "Multiplying symmetries"
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
-[node name="ordervid" type="Button" parent="Permutations2" unique_id=1289230756 node_paths=PackedStringArray("next")]
+[node name="Symmetric1" type="Control" parent="." unique_id=1573634156]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="elemtask" type="Button" parent="Symmetric1" unique_id=493926584 node_paths=PackedStringArray("next")]
 layout_mode = 0
-offset_left = 559.0
-offset_top = 323.0
-offset_right = 727.0
-offset_bottom = 354.0
+offset_left = 256.0
+offset_top = 108.0
+offset_right = 444.0
+offset_bottom = 185.0
 disabled = true
-text = "Video: Orders"
+text = "Task: Find the permutations of 3 objects"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("3_e2rn5")
+label = "Find the permutations of 3 objects"
+next = [NodePath("../ordervid"), NodePath("../elemtask4")]
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="ordertask" type="Button" parent="Symmetric1" unique_id=712038989]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 124.0
+offset_right = 952.0
+offset_bottom = 178.0
+disabled = true
+text = "Task: Multiplication table for permutations of 3"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("5_mfwdq")
+label = "Multiplication table for permutations of 3"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="ordervid" type="Button" parent="Symmetric1" unique_id=1289230756 node_paths=PackedStringArray("next")]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 122.0
+offset_right = 680.0
+offset_bottom = 176.0
+disabled = true
+text = "Video: Multiplying Permutations"
+autowrap_mode = 3
 script = ExtResource("1_813y2")
 link = "ZIjs4mzALR8"
 kind = 0
-label = "Orders"
+label = "Multiplying Permutations"
 next = [NodePath("../ordertask")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
-[node name="permvid" type="Button" parent="Permutations2" unique_id=805123328 node_paths=PackedStringArray("next")]
+[node name="permvid" type="Button" parent="Symmetric1" unique_id=1006819852 node_paths=PackedStringArray("next")]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 342.0
-offset_right = 202.0
-offset_bottom = 373.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_e2rn5")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_15ld2")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mn6h0")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_mfwdq")
+offset_left = 33.0
+offset_top = 138.0
+offset_right = 199.0
+offset_bottom = 169.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1a4rp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_706k5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i33na")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mokyx")
 text = "Video: Permutations"
+autowrap_mode = 3
 script = ExtResource("1_813y2")
 link = "AXuU7FUZhYc"
 kind = 0
 label = "Permutations"
-next = [NodePath("../elemtask"), NodePath("../workspacevid")]
+next = [NodePath("../elemtask")]
 state = 1
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="elemtask4" type="Button" parent="Symmetric1" unique_id=114107862]
+layout_mode = 0
+offset_left = 496.0
+offset_right = 684.0
+offset_bottom = 77.0
+disabled = true
+text = "Task: Find all permutations of 4 objects"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("4_15ld2")
+label = "Find all permutations of 4 objects"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="Cyclic1" type="Control" parent="." unique_id=317468692]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="modadd" type="Button" parent="Cyclic1" unique_id=1343387974]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 481.0
+offset_right = 801.97833
+offset_bottom = 535.0
+disabled = true
+text = "Video: Multiplying Symmetries"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+kind = 0
+label = "Multiplying Symmetries"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="modvid" type="Button" parent="Cyclic1" unique_id=1403789884 node_paths=PackedStringArray("next")]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 493.0
+offset_right = 292.0
+offset_bottom = 524.0
+disabled = true
+text = "Video: Modular Arithmetic"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+kind = 0
+label = "Modular Arithmetic"
+next = [NodePath("../elemc6")]
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="elemc6" type="Button" parent="Cyclic1" unique_id=717945109 node_paths=PackedStringArray("next")]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 468.0
+offset_right = 499.0
+offset_bottom = 545.0
+disabled = true
+text = "Task: Find the numbers mod 6"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+label = "Find the numbers mod 6"
+next = [NodePath("../modadd"), NodePath("../elemc3")]
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="elemc3" type="Button" parent="Cyclic1" unique_id=969263796]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 584.0
+offset_right = 723.0
+offset_bottom = 661.0
+disabled = true
+text = "Task: Find the numbers mod 3"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+label = "Find the numbers mod 3"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="ProgressNode" type="Button" parent="." unique_id=655713665]
+offset_left = -219.0
+offset_top = 305.0
+offset_right = -109.51102
+offset_bottom = 359.0
+disabled = true
+text = "Task: Sort the groups"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+label = "Sort the groups"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="ProgressNode2" type="Button" parent="." unique_id=1463209751]
+offset_left = -383.0
+offset_top = 312.0
+offset_right = -262.59906
+offset_bottom = 366.0
+disabled = true
+text = "Video: Introduction"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+kind = 0
+label = "Introduction"
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"

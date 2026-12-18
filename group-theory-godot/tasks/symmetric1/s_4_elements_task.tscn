@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b718ih5mhl5a8"]
+
+[ext_resource type="Script" uid="uid://dut18i3xg25k7" path="res://tasks/symmetric1/s_4_elements_task.gd" id="1_urnxr"]
+
+[node name="S4ElementsTask" type="Node2D" unique_id=895195305]
+script = ExtResource("1_urnxr")

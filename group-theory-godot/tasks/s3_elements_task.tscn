@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cqpqttvm2bjj5"]
-
-[ext_resource type="Script" uid="uid://mhsxddvce2fe" path="res://tasks/s3_elements_task.gd" id="1_l3fc7"]
-
-[node name="S3ElementsTask" type="Node2D" unique_id=895195305]
-script = ExtResource("1_l3fc7")
