@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dix36jg4f6r48"]
+
+[ext_resource type="Script" uid="uid://di31530yr64vh" path="res://tasks/dihedral1/d_3_multiplication_task.gd" id="1_hexnl"]
+
+[node name="D3MultiplicationTask" type="Node2D" unique_id=682335928]
+script = ExtResource("1_hexnl")

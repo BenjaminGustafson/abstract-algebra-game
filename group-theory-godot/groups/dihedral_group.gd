@@ -28,10 +28,13 @@ func same(a, b) -> bool: return a.equals(b)
 func label(e) -> String:
 	var p := pose_of(e)
 	var k := roundi(p[0] / (TAU / n))  # rotation count, 0..n-1
+	if p[1] < 0:
+		k = (n - k) % n  # flipped pose is s·r^k = r^-k·s, so name by -k
 	var rot := "e" if k == 0 else "r" if k == 1 else "r^%d" % k
 	if p[1] > 0:
 		return rot
 	return "s" if k == 0 else rot + "s"  # flipped elements get an s suffix
+
 
 func _gens() -> Array:
 	return [Permutation.new([n] + range(1, n)), Permutation.new([1] + range(n, 1, -1))]

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dqdfoai7qcjx4" path="res://progress/progress_tree.gd" id="1_ktl2y"]
 [ext_resource type="PackedScene" uid="uid://cqpqttvm2bjj5" path="res://tasks/symmetric1/s_3_elements_task.tscn" id="3_e2rn5"]
 [ext_resource type="PackedScene" uid="uid://b1kmnnexhdjau" path="res://tasks/dihedral1/d_3_elements_task.tscn" id="3_mn6h0"]
+[ext_resource type="PackedScene" uid="uid://dix36jg4f6r48" path="res://tasks/dihedral1/d_3_multiplication_task.tscn" id="4_1a4rp"]
 [ext_resource type="PackedScene" uid="uid://b718ih5mhl5a8" path="res://tasks/symmetric1/s_4_elements_task.tscn" id="4_15ld2"]
 [ext_resource type="PackedScene" uid="uid://bjiv3xed4fhfo" path="res://tasks/symmetric1/s_3_multiplication_task.tscn" id="5_mfwdq"]
 
@@ -115,6 +116,20 @@ label = "Find the symmetries of a triangle"
 next = [NodePath("../multvid"), NodePath("../elemd4")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
+[node name="multd4" type="Button" parent="Dihedral1" unique_id=1773221685]
+layout_mode = 0
+offset_left = 798.0
+offset_top = 338.0
+offset_right = 1020.0
+offset_bottom = 415.0
+disabled = true
+text = "Task: D_3 Multiplication Table"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("4_1a4rp")
+label = "D_3 Multiplication Table"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
 [node name="elemd4" type="Button" parent="Dihedral1" unique_id=324683888]
 layout_mode = 0
 offset_left = 520.0
@@ -129,7 +144,7 @@ scene = ExtResource("3_e2rn5")
 label = "Find the symmetries of a square"
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
-[node name="multvid" type="Button" parent="Dihedral1" unique_id=1943103076]
+[node name="multvid" type="Button" parent="Dihedral1" unique_id=1943103076 node_paths=PackedStringArray("next")]
 layout_mode = 0
 offset_left = 533.0
 offset_top = 344.0
@@ -141,6 +156,7 @@ autowrap_mode = 3
 script = ExtResource("1_813y2")
 kind = 0
 label = "Multiplying symmetries"
+next = [NodePath("../multd4")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="Symmetric1" type="Control" parent="." unique_id=1573634156]
