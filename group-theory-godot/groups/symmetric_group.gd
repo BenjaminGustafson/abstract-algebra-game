@@ -5,16 +5,16 @@ var n: int
 
 func _init(degree: int) -> void:
 	n = degree
-	size = Vector2(5, 5) * Workspace.CELL  # 5x5 cells, so the far edge lands on grid lines
+	size = Vector2(5, 3) * Workspace.CELL  # 5x5 cells, so the far edge lands on grid lines
 	current = Permutation.new(range(1, n + 1))
 
-func _ready() -> void:
-	for i in n - 1:
-		var b := Button.new()
-		b.text = "(%d %d)" % [i + 1, i + 2]
-		b.position = Vector2(size.x * (i + 1) / n - 25, size.y - 50)
-		b.pressed.connect(func(): set_current(current.swap_positions(i, i + 1)))
-		add_child(b)
+#func _ready() -> void:
+	#for i in n - 1:
+		#var b := Button.new()
+		#b.text = "(%d %d)" % [i + 1, i + 2]
+		#b.position = Vector2(size.x * (i + 1) / n - 25, size.y - 50)
+		#b.pressed.connect(func(): set_current(current.swap_positions(i, i + 1)))
+		#add_child(b)
 
 func _column_x(i: int) -> float:
 	return size.x * (i + 0.5) / n

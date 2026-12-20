@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dix36jg4f6r48" path="res://tasks/dihedral1/d_3_multiplication_task.tscn" id="4_1a4rp"]
 [ext_resource type="PackedScene" uid="uid://b718ih5mhl5a8" path="res://tasks/symmetric1/s_4_elements_task.tscn" id="4_15ld2"]
 [ext_resource type="PackedScene" uid="uid://bjiv3xed4fhfo" path="res://tasks/symmetric1/s_3_multiplication_task.tscn" id="5_mfwdq"]
+[ext_resource type="PackedScene" uid="uid://b5wv3xvenf62w" path="res://tasks/symmetric1/s_3_cayley_task.tscn" id="8_706k5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1a4rp"]
 content_margin_left = 4.0
@@ -70,6 +71,74 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ercf"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcc5l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgvqb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6cuw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 1, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -180,7 +249,7 @@ label = "Find the permutations of 3 objects"
 next = [NodePath("../ordervid"), NodePath("../elemtask4")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
-[node name="ordertask" type="Button" parent="Symmetric1" unique_id=712038989]
+[node name="ordertask" type="Button" parent="Symmetric1" unique_id=712038989 node_paths=PackedStringArray("next")]
 layout_mode = 0
 offset_left = 740.0
 offset_top = 124.0
@@ -192,6 +261,7 @@ autowrap_mode = 3
 script = ExtResource("1_813y2")
 scene = ExtResource("5_mfwdq")
 label = "Multiplication table for permutations of 3"
+next = [NodePath("../cayleytask")]
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="ordervid" type="Button" parent="Symmetric1" unique_id=1289230756 node_paths=PackedStringArray("next")]
@@ -241,6 +311,24 @@ autowrap_mode = 3
 script = ExtResource("1_813y2")
 scene = ExtResource("4_15ld2")
 label = "Find all permutations of 4 objects"
+metadata/_custom_type_script = "uid://wvdaqteyu3w1"
+
+[node name="cayleytask" type="Button" parent="Symmetric1" unique_id=1126459543]
+layout_mode = 0
+offset_left = 909.0
+offset_top = 45.0
+offset_right = 1116.0
+offset_bottom = 76.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ercf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lcc5l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xgvqb")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_s6cuw")
+text = "Task: S_3 Cayley Graph"
+autowrap_mode = 3
+script = ExtResource("1_813y2")
+scene = ExtResource("8_706k5")
+label = "S_3 Cayley Graph"
+state = 1
 metadata/_custom_type_script = "uid://wvdaqteyu3w1"
 
 [node name="Cyclic1" type="Control" parent="." unique_id=317468692]

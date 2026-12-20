@@ -12,7 +12,7 @@ var panning := false  # true while right mouse button is held
 var content := Node2D.new()  # holds zoom/offset; groups will be its children
 signal group_opened(g: Group)
 
-var dragged: Group  # group currently held, or null
+var dragged: WorkspaceObject  # object currently held, or null
 var grab := Vector2.ZERO  # cursor offset from the group's origin
 
 func _init() -> void:
@@ -24,16 +24,22 @@ func _ready() -> void:
 	# Start at the middle of the clamp range, so there's equal slack on every side
 	content.position = (view - Vector2(cells * CELL) * content.scale.x) / 2
 
-# Places a group on the grid with its element buttons and an open button
-func add_group(g: Group, pos: Vector2) -> void:
-	g.position = pos
-	content.add_child(g)
+# Places any object on the grid
+func add_object(o: WorkspaceObject, pos: Vector2) -> void:
+	o.position = pos
+	content.add_child(o)
+
+# Places a group with its element buttons and, optionally, an open button
+func add_group(g: Group, pos: Vector2, openable := true) -> void:
+	add_object(g, pos)
 	g.overlay.add_child(ElementButtons.new(g, g.elements()))
-	var b := Button.new()
-	b.text = "open"
-	b.position = Vector2(0, -32)  # just above the group's top-left corner
-	b.pressed.connect(group_opened.emit.bind(g))
-	g.overlay.add_child(b)
+	if openable:
+		var b := Button.new()
+		b.text = "open"
+		b.position = Vector2(0, -32)  # just above the group's top-left corner
+		b.pressed.connect(group_opened.emit.bind(g))
+		g.overlay.add_child(b)
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
@@ -67,10 +73,10 @@ func _clamp() -> void:
 	content.position = content.position.clamp(view - grid, Vector2(0,0))
 	queue_redraw()  # dots are drawn through content's transform
 
-# _unhandled_input so buttons inside a group get clicks first
+# _unhandled_input so buttons inside an object get clicks first
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		dragged = _group_at(content.get_local_mouse_position()) if event.pressed else null
+		dragged = _object_at(content.get_local_mouse_position()) if event.pressed else null
 		if dragged:
 			grab = content.get_local_mouse_position() - dragged.position
 	elif event is InputEventMouseMotion and dragged:
@@ -78,10 +84,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var limit := Vector2(cells * CELL) - dragged.size  # keep inside the border
 		dragged.position = (cell * CELL).clamp(Vector2.ZERO, limit)
 
-func _group_at(p: Vector2) -> Group:
+func _object_at(p: Vector2) -> WorkspaceObject:
 	var kids := content.get_children()
 	kids.reverse()  # topmost (last added) first
 	for c in kids:
-		if c is Group and Rect2(c.position, c.size).has_point(p):
+		if c is WorkspaceObject and Rect2(c.position, c.size).has_point(p):
 			return c
 	return null
